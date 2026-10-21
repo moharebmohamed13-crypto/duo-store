@@ -49,8 +49,8 @@ npm run dev
 ## النشر (Netlify)
 
 1. اربط الريبو من GitHub بـ Netlify.
-2. خلي **Build command** هو `npm run build`، و**Publish directory** هو `dist`.
-3. ضيف متغيرين البيئة `VITE_SUPABASE_URL` و`VITE_SUPABASE_ANON_KEY`.
+2. إعدادات البناء موجودة في `netlify.toml` (الأمر `npm run build`، والفولدر `dist`)، فمش محتاج تكتبها.
+3. رابط Supabase ومفتاحه العام موجودين في `src/lib/config.ts`، فمش محتاج تضيف متغيرات بيئة. المفتاح ده عام بطبيعته. **متحطش أبدًا** الـ secret أو service_role key في أي ملف.
 4. ملف `public/_redirects` بيخلي روابط الصفحات تشتغل مباشرة. على Vercel، ملف `vercel.json` بيعمل نفس الحاجة.
 
 ## التكلفة المتوقعة
