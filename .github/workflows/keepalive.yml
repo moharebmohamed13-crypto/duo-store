@@ -1,0 +1,38 @@
+name: Supabase keep-alive
+
+# يكلّم قاعدة البيانات كل يوم علشان سوبابيز ما يوقفش المشروع بسبب قلة النشاط
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          URL: https://dhlcwwtcpbogpybhnddq.supabase.co
+          KEY: sb_publishable_DB0zpdOdZvQvYU8JkGFinw_wMp7-DDH
+        run: |
+          # بيحاول لحد ٦ مرات لو حصلت مشكلة شبكة مؤقتة
+          code=$(curl -s --retry 6 --retry-delay 20 --retry-all-errors --max-time 30 -o /tmp/out.json -w '%{http_code}' "$URL/rest/v1/store_settings?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" || echo 000)
+          echo "HTTP $code"; cat /tmp/out.json; echo
+          test "$code" = "200"
+
+      # جيت هب بيوقف الجدولة لو الريبو ما اتغيرش ٦٠ يوم، فبنعمل تعديل صغير أول كل شهر
+      - name: Keep the schedule alive (monthly)
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then
+            git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" repo
+            cd repo
+            date -u > .github/last-ping.txt
+            git config user.name "keepalive-bot"
+            git config user.email "keepalive-bot@users.noreply.github.com"
+            git add .github/last-ping.txt
+            git commit -m "keep-alive $(date -u +%F)" && git push
+          fi
