@@ -75,7 +75,7 @@ function AdminLayout() {
           ))}
         </nav>
         <div className="admin-side-foot">
-          <a href="/" target="_blank" rel="noopener noreferrer">
+          <a href={import.meta.env.BASE_URL} target="_blank" rel="noopener noreferrer">
             <Icon name="external" size={18} /> عرض المتجر
           </a>
           <button type="button" onClick={() => supabase.auth.signOut()}>

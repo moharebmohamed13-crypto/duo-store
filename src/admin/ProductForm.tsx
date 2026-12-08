@@ -222,7 +222,7 @@ export default function ProductForm() {
         actions={
           <>
             {!isNew && (
-              <a href={`/p/${id}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <a href={`${import.meta.env.BASE_URL}p/${id}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                 <Icon name="external" size={18} /> عرض في المتجر
               </a>
             )}

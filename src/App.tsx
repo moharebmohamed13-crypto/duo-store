@@ -18,7 +18,7 @@ const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <StoreProvider>
         <Routes>
           <Route

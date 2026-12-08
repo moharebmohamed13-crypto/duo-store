@@ -49,7 +49,7 @@ export function Login() {
       navigate(from, { replace: true });
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/admin/reset-password`,
+        redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}admin/reset-password`,
       });
       setBusy(false);
       if (error) return setError(loginError(error.message));
@@ -148,7 +148,7 @@ export function ResetPassword() {
         <div className="admin-auth-card">
           <h1>اللينك ده انتهى</h1>
           <p className="note">اطلب لينك جديد من صفحة الدخول.</p>
-          <a className="btn btn-dark btn-block" href="/admin/login">
+          <a className="btn btn-dark btn-block" href={`${import.meta.env.BASE_URL}admin/login`}>
             صفحة الدخول
           </a>
         </div>
